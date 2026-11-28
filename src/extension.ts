@@ -112,7 +112,7 @@ export function activate(context: vscode.ExtensionContext) {
 
       const items: InterpreterQuickPickItem[] = [
         {
-          label: '$(run) Run Code in Output Channel',
+          label: '$(run) Run Brainfuck Code',
           description: 'Execute active Brainfuck code with metrics and runtime summary',
           action: 'run'
         },
