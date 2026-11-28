@@ -89,14 +89,17 @@ function checkIdiom(instructions: Instruction[], startIndex: number): { name: st
     }
   }
 
-  // 4. Copy Cell: [->+>+<<]
+  // 4. Copy Cell: [->+>+<<] or [-<+<+>>]
   if (remaining.length >= 9 && remaining[0].char === '[' && remaining[0].jumpTarget === remaining[8].index) {
     const chars = remaining.slice(0, 9).map(i => i.char).join('');
     if (chars === '[->+>+<<]' || chars === '[-<+<+>>]') {
+      const isLeft = chars === '[-<+<+>>]';
       return {
         name: 'Copy Cell (with temporary)',
         desc: 'Copies current cell value to two destination cells and zeroes original cell.',
-        cEquiv: 'ptr[1] += *ptr; ptr[2] += *ptr; *ptr = 0;',
+        cEquiv: isLeft
+          ? 'ptr[-1] += *ptr; ptr[-2] += *ptr; *ptr = 0;'
+          : 'ptr[1] += *ptr; ptr[2] += *ptr; *ptr = 0;',
         count: 9
       };
     }

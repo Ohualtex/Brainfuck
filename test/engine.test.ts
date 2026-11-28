@@ -365,6 +365,20 @@ describe('Brainfuck Hover Provider', () => {
     assert.equal(hover.range.endCol, 6);
   });
 
+  it('should detect Copy Cell idiom forward [->+>+<<] and reverse [-<+<+>>]', () => {
+    const forwardCode = '[->+>+<<]';
+    const forwardHover = getHoverInfo(forwardCode, 0, 3);
+    assert.ok(forwardHover);
+    assert.match(forwardHover.title, /Copy Cell/);
+    assert.equal(forwardHover.codeSnippet, 'ptr[1] += *ptr; ptr[2] += *ptr; *ptr = 0;');
+
+    const reverseCode = '[-<+<+>>]';
+    const reverseHover = getHoverInfo(reverseCode, 0, 3);
+    assert.ok(reverseHover);
+    assert.match(reverseHover.title, /Copy Cell/);
+    assert.equal(reverseHover.codeSnippet, 'ptr[-1] += *ptr; ptr[-2] += *ptr; *ptr = 0;');
+  });
+
   it('should calculate run-length value adjustment (+/-) with ASCII and Hex', () => {
     // 7 '+' increments
     const code = '+++++++';
